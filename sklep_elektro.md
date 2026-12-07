@@ -49,3 +49,6 @@ SELECT YEAR(data_zamowienia) AS rok, status, COUNT(*) AS liczba FROM zamowienia 
 SELECT metoda_platnosci, COUNT(*) AS liczba_zamowien, ROUND(AVG(koszt_dostawy), 2) AS sredni_koszt_dostawy, MAX(koszt_dostawy) AS najwiekszy_koszt_dostawy FROM zamowienia GROUP BY metoda_platnosci ORDER BY liczba_zamowien DESC;
 SELECT stanowisko, COUNT(*) AS liczba_pracownikow, ROUND(AVG(pensja), 2) AS srednia_pensja, MIN(pensja) AS minimalna_pensja, MAX(pensja) AS maksymalna_pensja FROM pracownicy GROUP BY stanowisko HAVING COUNT(*) > 1;
 SELECT id_produktu, SUM(ilosc) AS sprzedane_sztuki FROM pozycje_zamowien GROUP BY id_produktu ORDER BY sprzedane_sztuki DESC LIMIT 10;
+SELECT p.nazwa, k.id_kategorii, d.nazwa, p.cena_netto FROM Produkty p INNER JOIN Kategorie k ON p.id_kategorii = k.id_kategorii INNER JOIN Dostawcy d ON p.id_dostawcy = d.id_dostawcy ORDER BY k.nazwa ASC, p.cena_netto DESC;
+SELECT k.id_klienta, k.imie, k.nazwisko, k.data_rejestracji FROM klienci k LEFT JOIN zamowienia z ON k.id_klienta = z.id_klienta WHERE z.id_zamowienia IS NULL;
+SELECT p.id_produktu, p.kod_produktu, p.nazwa, p.data_dodania FROM produkty p LEFT JOIN pozycje_zamowien z ON p.id_produktu = z.id_produktu WHERE z.id_produktu IS NULL;
